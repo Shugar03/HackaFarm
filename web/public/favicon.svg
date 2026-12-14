@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <rect width="32" height="32" rx="4" fill="#121316"/>
+  <!-- Handle -->
+  <path d="M16 5V16" stroke="#F8F9FA" stroke-width="2.5" stroke-linecap="square"/>
+  <!-- Crossbar -->
+  <path d="M7 16H25" stroke="#FF4F00" stroke-width="2.6" stroke-linecap="square"/>
+  <!-- 5 Rake Tines -->
+  <path d="M7.5 16V26M11.75 16V26M16 16V26M20.25 16V26M24.5 16V26" stroke="#FF4F00" stroke-width="2.2" stroke-linecap="square"/>
+</svg>

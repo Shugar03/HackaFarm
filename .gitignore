@@ -1,0 +1,5 @@
+bin/
+*.exe
+.hackafarm/
+web/node_modules/
+web/dist/

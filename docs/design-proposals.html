@@ -1,0 +1,2072 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HackaFarm — 5 Visual Identity Proposals</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; min-height: 100%; background: #0B0C0E; color: #F4F5F7; -webkit-font-smoothing: antialiased; }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    h1, h2, h3, h4, p { margin: 0; }
+
+    /* =====================================================================
+       PROPOSAL SWITCHER BAR
+    ===================================================================== */
+    .switcher {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 0 20px;
+      background: rgba(10, 11, 13, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    }
+    .switcher-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: #F4F5F7;
+      white-space: nowrap;
+    }
+    .switcher-mark {
+      width: 22px;
+      height: 22px;
+      border-radius: 5px;
+      background: #F4F5F7;
+      color: #0A0B0D;
+      display: grid;
+      place-items: center;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .switcher-tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .switcher-tabs::-webkit-scrollbar { display: none; }
+    .switcher-tab {
+      border: 1px solid transparent;
+      background: transparent;
+      color: #939AA8;
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
+    }
+    .switcher-tab:hover { color: #F4F5F7; background: rgba(255, 255, 255, 0.06); }
+    .switcher-tab.active {
+      background: #F4F5F7;
+      color: #0A0B0D;
+    }
+    .switcher-hint {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      color: #6B7280;
+      white-space: nowrap;
+    }
+
+    .icon {
+      width: 16px;
+      height: 16px;
+      flex: none;
+      display: inline-block;
+      vertical-align: middle;
+    }
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* =====================================================================
+       SPEC DRAWER (COLLAPSED BY DEFAULT)
+    ===================================================================== */
+    .spec-toggle {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 180;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #111317;
+      color: #F3F4F6;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      transition: transform 140ms ease, background 140ms ease;
+    }
+    .spec-toggle:hover { transform: translateY(-1px); background: #1B1F27; }
+    .spec-drawer {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 190;
+      width: min(380px, calc(100vw - 32px));
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: #111318;
+      color: #ECEFF4;
+      padding: 20px;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    }
+    .spec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .spec-head h4 { font-size: 14px; font-weight: 700; }
+    .spec-close {
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: transparent;
+      color: #9CA3AF;
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 11px;
+    }
+    .spec-close:hover { color: #FFF; border-color: rgba(255, 255, 255, 0.3); }
+    .spec-swatches { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .spec-swatch {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 8px 4px 5px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.05);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+    }
+    .spec-dot { width: 14px; height: 14px; border-radius: 4px; border: 1px solid rgba(255, 255, 255, 0.2); }
+    .spec-row { margin-top: 10px; font-size: 12.5px; line-height: 1.5; color: #B4BCC8; }
+    .spec-row strong { display: block; font-size: 11px; color: #7C8594; margin-bottom: 2px; font-weight: 600; }
+
+    /* =====================================================================
+       VIEW 0 — OVERVIEW GALLERY
+    ===================================================================== */
+    .ov-wrap {
+      min-height: calc(100vh - 54px);
+      background: #F4F4F1;
+      color: #111214;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      padding: 48px 32px 72px;
+    }
+    .ov-inner { max-width: 1360px; margin: 0 auto; }
+    .ov-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid #DCDCD6;
+    }
+    .ov-header h1 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(32px, 4.4vw, 54px);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.02;
+      max-width: 18ch;
+    }
+    .ov-header p {
+      max-width: 44ch;
+      font-size: 15px;
+      line-height: 1.55;
+      color: #4D5158;
+    }
+    .ov-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 22px;
+      margin-top: 32px;
+    }
+    .ov-card {
+      grid-column: span 4;
+      background: #FFFFFF;
+      border: 1px solid #E2E2DC;
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+    }
+    .ov-card.wide { grid-column: span 6; }
+    .ov-card:hover {
+      transform: translateY(-3px);
+      border-color: #BDBDB5;
+      box-shadow: 0 18px 42px rgba(17, 18, 20, 0.08);
+    }
+    .ov-preview {
+      height: 188px;
+      padding: 16px;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .ov-body {
+      padding: 20px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+    .ov-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .ov-num {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      font-weight: 600;
+      color: #6B7280;
+    }
+    .ov-polarity {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #F1F1ED;
+      color: #3F434A;
+    }
+    .ov-body h2 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+    .ov-thesis {
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #4D5158;
+    }
+    .ov-swatches { display: flex; gap: 6px; align-items: center; margin-top: 2px; }
+    .ov-swatch {
+      width: 24px;
+      height: 14px;
+      border-radius: 3px;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+    }
+    .ov-fonts {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11.5px;
+      color: #5C626E;
+    }
+    .ov-cta {
+      margin-top: auto;
+      padding-top: 8px;
+    }
+    .ov-btn {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 14px;
+      border-radius: 9px;
+      border: 1px solid #16181D;
+      background: #16181D;
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 600;
+      transition: background 140ms ease, transform 120ms ease;
+    }
+    .ov-btn:hover { background: #2A2E37; }
+
+    /* Mini preview specimens inside overview */
+    .mp-1 { background: #E7E9EC; color: #121316; font-family: "Space Grotesk", sans-serif; }
+    .mp-1-bar { display: flex; gap: 6px; padding-bottom: 10px; border-bottom: 1px solid #CFD4DC; font-size: 10px; font-weight: 600; }
+    .mp-1-tab { padding: 3px 8px; background: #F8F9FA; border: 1px solid #B8BEC8; border-bottom: 2px solid #B8BEC8; border-radius: 2px; }
+    .mp-1-tab.on { color: #FF4F00; }
+    .mp-1-tape { height: 28px; margin: 12px 0; border: 1px solid #CFD4DC; background: repeating-linear-gradient(90deg, #F8F9FA 0 18px, #D8DDE5 18px 19px); position: relative; }
+    .mp-1-needle { position: absolute; left: 58%; top: -4px; bottom: -4px; width: 2px; background: #FF4F00; }
+    .mp-1-clock { font-family: "JetBrains Mono", monospace; font-size: 30px; font-weight: 700; letter-spacing: -0.04em; }
+
+    .mp-2 { background: #F3F2EE; color: #0A0B0D; padding: 0 !important; display: flex; flex-direction: column; }
+    .mp-2-mast { background: #0A0B0D; color: #F3F2EE; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; }
+    .mp-2-clock { font-family: "Archivo Black", sans-serif; font-size: 26px; color: #E52E2D; letter-spacing: -0.02em; }
+    .mp-2-line { display: flex; align-items: center; gap: 10px; }
+    .mp-2-dot { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid #F3F2EE; }
+    .mp-2-dot.on { background: #E52E2D; border-color: #E52E2D; }
+    .mp-2-grid { display: grid; grid-template-columns: 1.3fr 1fr; flex: 1; border-top: 1px solid #0A0B0D; }
+    .mp-2-cell { padding: 12px 16px; border-right: 1px solid #0A0B0D; font-family: "Archivo Black", sans-serif; font-size: 13px; line-height: 1.2; text-transform: uppercase; }
+    .mp-2-cell:last-child { border-right: 0; font-family: "IBM Plex Mono", monospace; font-size: 11px; text-transform: none; }
+
+    .mp-3 { background: #0A0B0D; color: #F3F5F8; padding: 0 !important; display: grid; grid-template-columns: 36px 1fr; }
+    .mp-3-rail { border-right: 1px solid rgba(255,255,255,0.08); display: flex; flex-direction: column; align-items: center; gap: 12px; padding-top: 16px; }
+    .mp-3-dot { width: 8px; height: 8px; border-radius: 2px; background: rgba(255,255,255,0.18); }
+    .mp-3-dot.on { background: #C8FF00; }
+    .mp-3-main { padding: 14px 16px; }
+    .mp-3-strip { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid rgba(255,255,255,0.08); border-bottom: 1px solid rgba(255,255,255,0.08); padding: 10px 0; margin: 10px 0; font-family: "JetBrains Mono", monospace; font-size: 14px; }
+    .mp-3-cta { display: inline-block; background: #C8FF00; color: #0A0B0D; font-size: 10px; font-weight: 700; padding: 5px 10px; border-radius: 6px; }
+
+    .mp-4 { background: #0C0906; color: #F2E4CE; font-family: "IBM Plex Mono", monospace; padding: 0 !important; display: flex; flex-direction: column; }
+    .mp-4-top { border-top: 3px double #FFB000; padding: 10px 14px; font-size: 10px; color: #FFB000; display: flex; justify-content: space-between; border-bottom: 1px solid #2E2318; }
+    .mp-4-body { display: grid; grid-template-columns: 1.25fr 1fr; flex: 1; }
+    .mp-4-l { padding: 12px 14px; border-right: 1px solid #2E2318; }
+    .mp-4-clock { font-size: 24px; color: #FFB000; font-weight: 600; text-shadow: 0 0 12px rgba(255,176,0,0.28); }
+    .mp-4-r { padding: 12px; background: #15100B; font-size: 10px; color: #9B8364; line-height: 1.5; }
+    .mp-4-foot { background: #15100B; border-top: 1px solid #2E2318; padding: 5px 14px; font-size: 9px; color: #9B8364; display: flex; justify-content: space-between; }
+
+    .mp-5 { background: #F2F5F9; color: #0F172A; padding: 14px 16px !important; display: flex; flex-direction: column; gap: 10px; }
+    .mp-5-nav { align-self: center; background: #FFFFFF; border: 1px solid #DCE4EE; border-radius: 999px; padding: 3px; display: flex; gap: 4px; font-size: 9.5px; font-weight: 600; }
+    .mp-5-pill { padding: 3px 9px; border-radius: 999px; color: #5A6A82; }
+    .mp-5-pill.on { background: #1D4ED8; color: #FFFFFF; }
+    .mp-5-sheet { background: #FFFFFF; border: 1px solid #DCE4EE; border-radius: 10px; overflow: hidden; flex: 1; box-shadow: 0 2px 8px rgba(15,23,42,0.05); }
+    .mp-5-ribbon { background: #1D4ED8; color: #FFFFFF; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; }
+    .mp-5-clock { font-family: "JetBrains Mono", monospace; font-size: 19px; font-weight: 700; }
+
+    /* =====================================================================
+       IDENTITY 01 — KINETIC INDUSTRIAL (BRAUN x TEENAGE ENGINEERING)
+    ===================================================================== */
+    .id1 {
+      min-height: calc(100vh - 54px);
+      background: #E7E9EC;
+      color: #121316;
+      font-family: "Space Grotesk", system-ui, sans-serif;
+    }
+    .id1-bezel {
+      background: #F4F5F7;
+      border-bottom: 1px solid #CFD4DC;
+      padding: 0 28px;
+      height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .id1-title {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .id1-serial {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 7px;
+      background: #121316;
+      color: #F8F9FA;
+      border-radius: 2px;
+    }
+    .id1-title h1 { font-size: 17px; font-weight: 700; letter-spacing: -0.02em; }
+    .id1-title span { font-size: 13px; color: #5A606B; }
+    .id1-switches {
+      display: flex;
+      gap: 4px;
+      background: #DDE0E6;
+      padding: 3px;
+      border-radius: 3px;
+      border: 1px solid #C5CBD4;
+    }
+    .id1-sw {
+      border: 1px solid transparent;
+      background: transparent;
+      color: #4A505B;
+      padding: 7px 14px;
+      border-radius: 2px;
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: background 120ms ease, color 120ms ease;
+    }
+    .id1-sw:hover { color: #121316; }
+    .id1-sw.on {
+      background: #F8F9FA;
+      color: #FF4F00;
+      border-color: #C2C8D2;
+      border-bottom: 2px solid #A8B0BC;
+    }
+    .id1-tape {
+      background: #F8F9FA;
+      border-bottom: 1px solid #CFD4DC;
+      padding: 20px 28px 22px;
+    }
+    .id1-tape-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11.5px;
+      color: #5A606B;
+    }
+    .id1-tape-track {
+      position: relative;
+      height: 76px;
+      background: #ECEEF2;
+      border: 1px solid #C8CED8;
+      border-radius: 2px;
+      display: grid;
+      grid-template-columns: 8fr 10fr 7fr 45fr 12fr 10fr 8fr;
+      overflow: hidden;
+    }
+    .id1-seg {
+      border: 0;
+      border-right: 1px solid #CFD4DC;
+      background: transparent;
+      padding: 10px 10px 8px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: background 120ms ease;
+    }
+    .id1-seg:last-of-type { border-right: 0; }
+    .id1-seg:hover { background: rgba(18, 19, 22, 0.04); }
+    .id1-seg.active { background: #FFFFFF; box-shadow: inset 0 3px 0 #FF4F00; }
+    .id1-seg.done { background: #E3E6EC; }
+    .id1-seg-name { font-size: 12px; font-weight: 700; color: #121316; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .id1-seg.active .id1-seg-name { color: #FF4F00; }
+    .id1-seg-hr { font-family: "JetBrains Mono", monospace; font-size: 10.5px; color: #676F7B; }
+    .id1-playhead {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: #FF4F00;
+      pointer-events: none;
+    }
+    .id1-playhead::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -5px;
+      border-left: 6px solid transparent;
+      border-right: 6px solid transparent;
+      border-top: 7px solid #FF4F00;
+    }
+    .id1-freeze-pin {
+      position: absolute;
+      left: 82%;
+      top: 0;
+      bottom: 0;
+      border-left: 1px dashed #121316;
+      pointer-events: none;
+    }
+    .id1-freeze-tag {
+      position: absolute;
+      right: 4px;
+      bottom: 4px;
+      background: #121316;
+      color: #F8F9FA;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 9.5px;
+      padding: 2px 5px;
+      border-radius: 2px;
+    }
+    .id1-bench {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      min-height: calc(100vh - 235px);
+    }
+    .id1-left {
+      padding: 32px 28px;
+      border-right: 1px solid #CFD4DC;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    .id1-clock {
+      font-family: "JetBrains Mono", monospace;
+      font-size: clamp(54px, 7.5vw, 108px);
+      font-weight: 700;
+      letter-spacing: -0.05em;
+      line-height: 0.94;
+      color: #121316;
+    }
+    .id1-directive-box {
+      padding-top: 22px;
+      border-top: 1px solid #CFD4DC;
+    }
+    .id1-directive-box h2 {
+      font-size: clamp(22px, 2.5vw, 30px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      max-width: 28ch;
+      margin-bottom: 16px;
+    }
+    .id1-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .id1-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 2px;
+      border: 1px solid #B5BCC7;
+      border-bottom: 2px solid #9DA5B2;
+      background: #F8F9FA;
+      color: #121316;
+      font-size: 13px;
+      font-weight: 600;
+      transition: transform 100ms ease, background 120ms ease;
+    }
+    .id1-btn:active { transform: translateY(1px); }
+    .id1-btn.primary {
+      background: #FF4F00;
+      border-color: #D94300;
+      border-bottom-color: #B83800;
+      color: #FFFFFF;
+    }
+    .id1-btn.primary:hover { background: #E94800; }
+    .id1-meters {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid #CFD4DC;
+      border-bottom: 1px solid #CFD4DC;
+    }
+    .id1-meter {
+      padding: 16px 14px 16px 0;
+      border-right: 1px solid #CFD4DC;
+      padding-left: 16px;
+    }
+    .id1-meter:first-child { padding-left: 0; }
+    .id1-meter:last-child { border-right: 0; }
+    .id1-meter-label { font-size: 12px; color: #5A606B; margin-bottom: 6px; }
+    .id1-meter-val { font-family: "JetBrains Mono", monospace; font-size: 26px; font-weight: 700; }
+    .id1-tasks { display: flex; flex-direction: column; }
+    .id1-task {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid #CFD4DC;
+      font-size: 14px;
+    }
+    .id1-task-l { display: flex; align-items: center; gap: 10px; }
+    .id1-checkbtn {
+      width: 18px;
+      height: 18px;
+      border-radius: 2px;
+      border: 1.5px solid #8A92A0;
+      background: #F8F9FA;
+      display: grid;
+      place-items: center;
+      padding: 0;
+    }
+    .id1-checkbtn.done { background: #121316; border-color: #121316; color: #FFF; }
+    .id1-task.done .id1-task-title { text-decoration: line-through; color: #6B7380; }
+    .id1-right {
+      background: #F8F9FA;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    .id1-sec-h {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 10px;
+      border-bottom: 1.5px solid #121316;
+      margin-bottom: 4px;
+    }
+    .id1-sec-h h3 { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; }
+    .id1-sec-h span { font-family: "JetBrains Mono", monospace; font-size: 11.5px; color: #5A606B; }
+    .id1-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 0;
+      border-bottom: 1px solid #DDE1E8;
+      font-size: 13.5px;
+    }
+    .id1-led { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 8px; }
+    .id1-led.pass { background: #15803D; }
+    .id1-led.fail { background: #DC2626; }
+    .id1-led.live { background: #FF4F00; }
+    .id1-mono { font-family: "JetBrains Mono", monospace; font-size: 12px; }
+    .id1-remed {
+      margin-top: 6px;
+      padding: 8px 10px;
+      background: #FEF2F2;
+      border-left: 2px solid #DC2626;
+      font-size: 12px;
+      color: #991B1B;
+    }
+
+    /* =====================================================================
+       IDENTITY 02 — NEO-TOKYO EDITORIAL (AKIRA x SHINKANSEN x SWISS)
+    ===================================================================== */
+    .id2 {
+      min-height: calc(100vh - 54px);
+      background: #F3F2EE;
+      color: #0A0B0D;
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    }
+    .id2-mast {
+      background: #0A0B0D;
+      color: #F3F2EE;
+      padding: 28px 32px 30px;
+      display: grid;
+      grid-template-columns: 1fr 1.45fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .id2-route {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      color: #A1A09A;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .id2-badge-red {
+      background: #E52E2D;
+      color: #FFFFFF;
+      padding: 2px 7px;
+      font-weight: 600;
+    }
+    .id2-clock {
+      font-family: "Archivo Black", sans-serif;
+      font-size: clamp(48px, 6.5vw, 92px);
+      line-height: 0.95;
+      letter-spacing: -0.025em;
+      color: #FFFFFF;
+    }
+    .id2-clock em { color: #E52E2D; font-style: normal; }
+    .id2-transit {
+      position: relative;
+      padding: 14px 0 8px;
+    }
+    .id2-rail-line {
+      position: absolute;
+      left: 24px;
+      right: 24px;
+      top: 33px;
+      height: 3px;
+      background: rgba(243, 242, 238, 0.25);
+    }
+    .id2-rail-fill {
+      height: 100%;
+      background: #E52E2D;
+      transition: width 220ms ease;
+    }
+    .id2-stations {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+    }
+    .id2-station {
+      border: 0;
+      background: transparent;
+      color: #A1A09A;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 2px;
+    }
+    .id2-station:hover { color: #FFFFFF; }
+    .id2-node {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #0A0B0D;
+      border: 3px solid #6E6D68;
+      display: grid;
+      place-items: center;
+      transition: transform 140ms ease, border-color 140ms ease;
+    }
+    .id2-station.done .id2-node { border-color: #F3F2EE; background: #F3F2EE; }
+    .id2-station.active .id2-node {
+      border-color: #E52E2D;
+      background: #E52E2D;
+      box-shadow: 0 0 0 4px rgba(229, 46, 45, 0.28);
+      transform: scale(1.12);
+    }
+    .id2-station.active { color: #FFFFFF; }
+    .id2-st-code { font-family: "IBM Plex Mono", monospace; font-size: 10px; opacity: 0.7; }
+    .id2-st-label { font-size: 11.5px; font-weight: 700; letter-spacing: 0.02em; text-transform: uppercase; }
+    .id2-subbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 32px;
+      border-bottom: 1.5px solid #0A0B0D;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 12px;
+      gap: 12px;
+    }
+    .id2-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      min-height: calc(100vh - 252px);
+    }
+    .id2-col {
+      padding: 28px 30px;
+      border-right: 1.5px solid #0A0B0D;
+    }
+    .id2-col:last-child { border-right: 0; }
+    .id2-c5 { grid-column: span 5; }
+    .id2-c4 { grid-column: span 4; }
+    .id2-c3 { grid-column: span 3; }
+    .id2-col h2 {
+      font-family: "Archivo Black", sans-serif;
+      font-size: 15px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      padding-bottom: 12px;
+      border-bottom: 1.5px solid #0A0B0D;
+      margin-bottom: 20px;
+    }
+    .id2-headline {
+      font-family: "Archivo Black", sans-serif;
+      font-size: clamp(26px, 3vw, 40px);
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+    .id2-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 18px;
+      background: #0A0B0D;
+      color: #F3F2EE;
+      border: 1.5px solid #0A0B0D;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    .id2-btn.red { background: #E52E2D; border-color: #E52E2D; color: #FFFFFF; }
+    .id2-btn:hover { opacity: 0.88; }
+    .id2-checklist { margin-top: 26px; border-top: 1.5px solid #0A0B0D; }
+    .id2-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 0;
+      border-bottom: 1px solid rgba(10, 11, 13, 0.22);
+      font-size: 14px;
+      font-weight: 600;
+      gap: 12px;
+    }
+    .id2-item button {
+      border: 1.5px solid #0A0B0D;
+      background: transparent;
+      padding: 4px 10px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .id2-item.done button { background: #0A0B0D; color: #F3F2EE; }
+    .id2-rubric-row { margin-bottom: 20px; }
+    .id2-rubric-top {
+      display: flex;
+      justify-content: space-between;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 7px;
+    }
+    .id2-bar-bg { height: 14px; background: #E1DFD8; border: 1px solid #0A0B0D; }
+    .id2-bar-fill { height: 100%; background: #0A0B0D; }
+    .id2-bar-fill.red { background: #E52E2D; }
+    .id2-bigstat {
+      font-family: "Archivo Black", sans-serif;
+      font-size: 54px;
+      line-height: 1;
+      margin-top: 22px;
+    }
+    .id2-gate-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(10, 11, 13, 0.22);
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 12.5px;
+    }
+    .id2-tag-pass { font-weight: 600; color: #0A0B0D; }
+    .id2-tag-block { background: #E52E2D; color: #FFF; padding: 2px 7px; font-weight: 600; }
+
+    /* =====================================================================
+       IDENTITY 03 — STEALTH CARBON (LINEAR x PORSCHE COCKPIT)
+    ===================================================================== */
+    .id3 {
+      min-height: calc(100vh - 54px);
+      background: #0A0B0D;
+      color: #F3F5F8;
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      display: grid;
+      grid-template-columns: 58px 1fr;
+    }
+    .id3-rail {
+      background: #0D0F13;
+      border-right: 1px solid rgba(255, 255, 255, 0.07);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px 0;
+      gap: 6px;
+    }
+    .id3-rail-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      border: 0;
+      background: transparent;
+      color: #6B7280;
+      display: grid;
+      place-items: center;
+      position: relative;
+      transition: background 140ms ease, color 140ms ease;
+    }
+    .id3-rail-btn:hover { background: rgba(255, 255, 255, 0.05); color: #E5E7EB; }
+    .id3-rail-btn.on { background: rgba(200, 255, 0, 0.1); color: #C8FF00; }
+    .id3-rail-btn.on::before {
+      content: "";
+      position: absolute;
+      left: -10px;
+      top: 8px;
+      bottom: 8px;
+      width: 2.5px;
+      border-radius: 0 2px 2px 0;
+      background: #C8FF00;
+    }
+    .id3-body { display: flex; flex-direction: column; min-width: 0; }
+    .id3-topbar {
+      height: 58px;
+      padding: 0 28px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .id3-crumb { display: flex; align-items: center; gap: 10px; font-size: 13.5px; font-weight: 600; }
+    .id3-crumb span { color: #6B7280; font-weight: 500; }
+    .id3-cmdk {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      background: #111318;
+      color: #828B9B;
+      font-size: 12.5px;
+      min-width: 230px;
+      justify-content: space-between;
+    }
+    .id3-kbd {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 10.5px;
+      padding: 2px 5px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.07);
+      color: #C7CDD8;
+    }
+    .id3-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      color: #B4BCC8;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .id3-dot { width: 7px; height: 7px; border-radius: 50%; background: #C8FF00; }
+    .id3-strip {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .id3-kpi {
+      padding: 22px 28px;
+      border-right: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .id3-kpi:last-child { border-right: 0; }
+    .id3-kpi-label { font-size: 12px; color: #7C8594; font-weight: 500; margin-bottom: 8px; }
+    .id3-kpi-val { font-family: "JetBrains Mono", monospace; font-size: 30px; font-weight: 600; letter-spacing: -0.03em; }
+    .id3-kpi-val.lime { color: #C8FF00; }
+    .id3-kpi-sub { font-size: 12px; color: #6B7280; margin-top: 4px; }
+    .id3-phases {
+      padding: 14px 28px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+    }
+    .id3-phase {
+      flex: 1;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      background: transparent;
+      color: #828B9B;
+      border-radius: 7px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
+    }
+    .id3-phase:hover { background: #111318; color: #E5E7EB; }
+    .id3-phase.active {
+      background: #14171E;
+      border-color: rgba(200, 255, 0, 0.45);
+      color: #F3F5F8;
+    }
+    .id3-phase.active span { color: #C8FF00; }
+    .id3-main {
+      display: grid;
+      grid-template-columns: 1.55fr 0.95fr;
+      flex: 1;
+    }
+    .id3-work { padding: 28px; border-right: 1px solid rgba(255, 255, 255, 0.07); display: flex; flex-direction: column; gap: 26px; }
+    .id3-focus {
+      background: #111318;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 22px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .id3-focus h2 { font-size: 19px; font-weight: 700; letter-spacing: -0.02em; margin-top: 4px; }
+    .id3-focus p { font-size: 13px; color: #828B9B; margin-top: 6px; }
+    .id3-primary {
+      background: #C8FF00;
+      color: #0A0B0D;
+      border: 0;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: filter 120ms ease, transform 120ms ease;
+    }
+    .id3-primary:hover { filter: brightness(0.93); }
+    .id3-primary:active { transform: scale(0.98); }
+    .id3-h3 { font-size: 13px; font-weight: 600; color: #9BA3B0; margin-bottom: 10px; }
+    .id3-task {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 6px;
+      font-size: 13.5px;
+      transition: background 120ms ease;
+    }
+    .id3-task:hover { background: rgba(255, 255, 255, 0.03); }
+    .id3-task-l { display: flex; align-items: center; gap: 12px; }
+    .id3-pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #B4BCC8;
+    }
+    .id3-pill.done { color: #C8FF00; border-color: rgba(200, 255, 0, 0.35); background: rgba(200, 255, 0, 0.08); }
+    .id3-avatar {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: #1C2029;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 10px;
+      display: grid;
+      place-items: center;
+      color: #C7CDD8;
+    }
+    .id3-inspector { padding: 28px; background: #0D0F13; display: flex; flex-direction: column; gap: 24px; }
+    .id3-check {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 13px;
+    }
+    .id3-badge-pass { font-family: "JetBrains Mono", monospace; font-size: 11px; color: #34D399; }
+    .id3-badge-fail { font-family: "JetBrains Mono", monospace; font-size: 11px; color: #FB7185; background: rgba(251, 113, 133, 0.12); padding: 2px 7px; border-radius: 5px; }
+    .id3-feed-item {
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+    .id3-feed-item code { font-family: "JetBrains Mono", monospace; font-size: 11.5px; color: #C7CDD8; }
+
+    /* =====================================================================
+       IDENTITY 04 — AMBER PHOSPHOR (BLADE RUNNER x NOSTROMO TERMINAL)
+    ===================================================================== */
+    .id4 {
+      min-height: calc(100vh - 54px);
+      background: #0C0906;
+      color: #F2E4CE;
+      font-family: "IBM Plex Mono", monospace;
+      padding-bottom: 40px;
+      display: flex;
+      flex-direction: column;
+    }
+    .id4-top {
+      border-top: 3px double #FFB000;
+      border-bottom: 1px solid #2E2318;
+      padding: 14px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      background: #120D08;
+    }
+    .id4-top strong { color: #FFB000; letter-spacing: 0.06em; }
+    .id4-split {
+      display: grid;
+      grid-template-columns: 1.65fr 1fr;
+      flex: 1;
+    }
+    .id4-left {
+      padding: 30px 28px;
+      border-right: 1px solid #2E2318;
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+    }
+    .id4-clock-band {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid #2E2318;
+      background: radial-gradient(circle at 12% 50%, rgba(255, 176, 0, 0.09), transparent 52%);
+    }
+    .id4-clock {
+      font-size: clamp(50px, 7vw, 94px);
+      font-weight: 600;
+      line-height: 0.94;
+      color: #FFB000;
+      text-shadow: 0 0 18px rgba(255, 176, 0, 0.25);
+      letter-spacing: -0.03em;
+    }
+    .id4-blocks {
+      font-size: 14px;
+      color: #FFB000;
+      letter-spacing: 1px;
+      margin-top: 10px;
+    }
+    .id4-phases {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .id4-ph {
+      border: 1px solid #2E2318;
+      background: #15100B;
+      color: #9B8364;
+      padding: 7px 11px;
+      font-size: 11.5px;
+    }
+    .id4-ph:hover { border-color: #7D5E2C; color: #F2E4CE; }
+    .id4-ph.active { border-color: #FFB000; background: #FFB000; color: #0C0906; font-weight: 600; }
+    .id4-h2 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: #FFB000;
+      margin-bottom: 12px;
+      letter-spacing: 0.01em;
+    }
+    .id4-directive {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 24px;
+      font-weight: 600;
+      color: #F2E4CE;
+      line-height: 1.25;
+    }
+    .id4-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    .id4-table th, .id4-table td { padding: 10px 8px; border-bottom: 1px solid #2E2318; text-align: left; }
+    .id4-table th { color: #9B8364; font-weight: 500; }
+    .id4-right {
+      background: #15100B;
+      padding: 26px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .id4-log-row {
+      padding: 12px 0;
+      border-bottom: 1px solid #2E2318;
+      font-size: 12px;
+      line-height: 1.55;
+    }
+    .id4-log-head { display: flex; justify-content: space-between; margin-bottom: 4px; }
+    .id4-amber { color: #FFB000; font-weight: 600; }
+    .id4-muted { color: #9B8364; }
+    .id4-err { color: #FF5A36; font-weight: 600; }
+    .id4-tmux {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 34px;
+      z-index: 150;
+      background: #18120C;
+      border-top: 1px solid #3C2D1D;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 0 20px;
+      font-size: 11.5px;
+      color: #9B8364;
+    }
+    .id4-tmux-pill { background: #FFB000; color: #0C0906; padding: 2px 8px; font-weight: 600; }
+
+    /* =====================================================================
+       IDENTITY 05 — COLD COBALT LAB (CERN x AEROSPACE MISSION BRIEF)
+    ===================================================================== */
+    .id5 {
+      min-height: calc(100vh - 54px);
+      background: #F2F5F9;
+      color: #0F172A;
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      padding-bottom: 56px;
+    }
+    .id5-header {
+      height: 68px;
+      background: #FFFFFF;
+      border-bottom: 1px solid #DCE4EE;
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .id5-brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; }
+    .id5-brand-dot { width: 10px; height: 10px; border-radius: 50%; background: #1D4ED8; }
+    .id5-nav {
+      background: #F2F5F9;
+      border: 1px solid #DCE4EE;
+      border-radius: 999px;
+      padding: 4px;
+      display: flex;
+      gap: 2px;
+    }
+    .id5-nav-btn {
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: #5A6A82;
+      padding: 7px 15px;
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: background 140ms ease, color 140ms ease;
+    }
+    .id5-nav-btn:hover { color: #0F172A; }
+    .id5-nav-btn.on { background: #1D4ED8; color: #FFFFFF; }
+    .id5-team-pill {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11.5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid #DCE4EE;
+      color: #334155;
+      background: #F8FAFC;
+    }
+    .id5-wrap { max-width: 1180px; margin: 28px auto 0; padding: 0 24px; display: flex; flex-direction: column; gap: 20px; }
+    .id5-sheet {
+      background: #FFFFFF;
+      border: 1px solid #DCE4EE;
+      border-radius: 12px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 28px rgba(15, 23, 42, 0.04);
+      overflow: hidden;
+    }
+    .id5-ribbon {
+      background: #1D4ED8;
+      color: #FFFFFF;
+      padding: 26px 32px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+    }
+    .id5-clock {
+      font-family: "JetBrains Mono", monospace;
+      font-size: clamp(38px, 5vw, 56px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      margin-top: 6px;
+    }
+    .id5-directive { max-width: 44ch; }
+    .id5-directive h2 { font-size: 20px; font-weight: 700; line-height: 1.3; margin-top: 4px; }
+    .id5-schedule {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      border-bottom: 1px solid #DCE4EE;
+      background: #F8FAFC;
+    }
+    .id5-step {
+      border: 0;
+      border-right: 1px solid #DCE4EE;
+      background: transparent;
+      padding: 13px 14px;
+      text-align: left;
+      transition: background 120ms ease;
+    }
+    .id5-step:last-child { border-right: 0; }
+    .id5-step:hover { background: #EEF3FA; }
+    .id5-step.active { background: #FFFFFF; box-shadow: inset 0 -2.5px 0 #1D4ED8; }
+    .id5-step-num { font-family: "JetBrains Mono", monospace; font-size: 10.5px; color: #64748B; }
+    .id5-step-name { font-size: 13px; font-weight: 700; margin-top: 2px; color: #0F172A; }
+    .id5-step.active .id5-step-name { color: #1D4ED8; }
+    .id5-cols { display: grid; grid-template-columns: 1.15fr 1fr; }
+    .id5-pane { padding: 28px 32px; }
+    .id5-pane:first-child { border-right: 1px solid #DCE4EE; }
+    .id5-pane h3 { font-size: 15px; font-weight: 700; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; }
+    .id5-meter-wrap { margin-bottom: 16px; }
+    .id5-meter-top { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+    .id5-meter { height: 8px; background: #E2E8F0; border-radius: 999px; overflow: hidden; }
+    .id5-meter i { display: block; height: 100%; background: #1D4ED8; border-radius: 999px; }
+    .id5-chips { display: flex; gap: 6px; margin-top: 8px; }
+    .id5-chip {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #EFF6FF;
+      color: #1D4ED8;
+      border: 1px solid #BFDBFE;
+    }
+    .id5-chip.off { background: #F8FAFC; color: #64748B; border-color: #DCE4EE; }
+    .id5-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .id5-table th, .id5-table td { padding: 11px 8px; border-bottom: 1px solid #E8EEF5; text-align: left; }
+    .id5-table th { font-size: 11.5px; color: #64748B; font-weight: 600; }
+    .id5-pill-pass { font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 999px; background: #ECFDF5; color: #047857; }
+    .id5-pill-fail { font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 999px; background: #FEF2F2; color: #DC2626; }
+
+    @media (max-width: 980px) {
+      .ov-card, .ov-card.wide { grid-column: span 12; }
+      .id1-bench, .id2-mast, .id2-grid, .id3, .id3-strip, .id3-main, .id4-split, .id5-cols { grid-template-columns: 1fr; }
+      .id2-c5, .id2-c4, .id2-c3 { grid-column: span 1; border-right: 0; border-bottom: 1.5px solid #0A0B0D; }
+      .id3-rail { display: none; }
+      .id5-schedule { grid-template-columns: repeat(2, 1fr); }
+      .id5-pane:first-child { border-right: 0; border-bottom: 1px solid #DCE4EE; }
+    }
+  </style>
+</head>
+<body>
+  <header class="switcher">
+    <div class="switcher-brand">
+      <span class="switcher-mark">HF</span>
+      <span>HackaFarm Identity Lab</span>
+    </div>
+    <nav class="switcher-tabs" id="switcher-tabs"></nav>
+    <span class="switcher-hint">Keys 0–5</span>
+  </header>
+
+  <main id="app"></main>
+
+  <script>
+    const ICONS = {
+      clock: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+      check: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',
+      shield: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v6c0 5 3.5 7.5 8 8 4.5-.5 8-3 8-8V7l-8-4z"/></svg>',
+      layers: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/><path d="m3 18 9 5 9-5"/></svg>',
+      terminal: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m4 17 6-5-6-5"/><path d="M12 19h8"/></svg>',
+      search: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
+      arrow: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>',
+      sliders: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M2 14h4M10 8h4M18 16h4"/></svg>',
+      cpu: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3"/></svg>',
+      play: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg>',
+      board: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16"/></svg>'
+    };
+
+    const PHASES = [
+      { id: 'recon', label: 'Recon', hours: '0–2h', milestone: 'Lock rules, judge weights & 2 high-ROI sponsor bounties' },
+      { id: 'ideate', label: 'Ideate', hours: '2–4h', milestone: 'Select highest-weighted idea with a 30s Magic Moment' },
+      { id: 'blueprint', label: 'Blueprint', hours: '4–6h', milestone: 'Freeze /api/infer contract & split team file ownership' },
+      { id: 'build', label: 'Build', hours: '6–17h', milestone: 'Freeze /api/infer contract & seed ?demo=1 fixture' },
+      { id: 'polish', label: 'Polish', hours: '17–20h', milestone: 'Audit visual hierarchy, latency fallback & Demo Mode' },
+      { id: 'package', label: 'Package', hours: '20–22h', milestone: 'Render 180s HyperFrames demo & verify sponsor evidence' },
+      { id: 'judge', label: 'Judge', hours: '22–24h', milestone: 'Clear all preflight blockers & drill 15 Q&A answers' }
+    ];
+
+    const RUBRIC = [
+      { name: 'Technical execution', weight: 40, score: 8.8, evidence: 'Live inference pipeline + deterministic seed' },
+      { name: 'Demo impact', weight: 35, score: 8.4, evidence: '30s real-time EEG anomaly replay at ?demo=1' },
+      { name: 'Innovation & bounties', weight: 25, score: 7.9, evidence: 'Sponsor SDK wired in internal/infer + README' }
+    ];
+
+    const PREFLIGHT = [
+      { id: 'secrets', label: 'Secrets & .env scan', status: 'pass', note: '0 leaked credentials across 142 files' },
+      { id: 'deploy', label: 'Live deployment HTTP 200', status: 'pass', note: 'https://neuropulse.app responded in 148ms' },
+      { id: 'license', label: 'Open-source LICENSE rule', status: 'fail', note: 'Hard rule requires LICENSE or LICENSE.md in repository root' }
+    ];
+
+    const AGENTS = [
+      { time: '18:41:52', agent: 'Devin', initials: 'DV', tool: 'hackafarm_upsert_task', detail: 'Marked deterministic seed fixture in progress' },
+      { time: '18:41:47', agent: 'Claude Code', initials: 'CC', tool: 'hackafarm_freeze_blueprint', detail: 'Locked /api/infer response schema for frontend' },
+      { time: '18:41:31', agent: 'Codex', initials: 'CX', tool: 'hackafarm_run_preflight', detail: 'Flagged 1 blocker: missing root LICENSE file' }
+    ];
+
+    const SPECS = [
+      {
+        num: '01',
+        name: 'Kinetic Industrial',
+        polarity: 'Light · Tactile Hardware',
+        palette: ['#E7E9EC', '#F8F9FA', '#121316', '#FF4F00'],
+        fonts: 'Space Grotesk + JetBrains Mono',
+        material: '2px machined edges, recessed grooves, tactile push-buttons, zero blur or glows.',
+        thesis: 'Inspired by Braun and Teenage Engineering OP-1. Turns the War Room into a physical matte-aluminum instrument bench that stays effortlessly readable under harsh venue lighting at 3 AM.'
+      },
+      {
+        num: '02',
+        name: 'Neo-Tokyo Editorial',
+        polarity: 'High-Contrast · Print + Black Masthead',
+        palette: ['#F3F2EE', '#0A0B0D', '#E52E2D'],
+        fonts: 'Archivo Black + Plus Jakarta Sans + IBM Plex Mono',
+        material: '0px sharp Swiss hairlines, bold Shinkansen departure masthead, zero shadows.',
+        thesis: 'Real Japanese cyberpunk graphic roots (Akira manuals + Shinkansen transit boards) without cheesy neon cyan. Maximum visual authority and instant typographic scannability.'
+      },
+      {
+        num: '03',
+        name: 'Stealth Carbon',
+        polarity: 'Dark · Precision Cockpit',
+        palette: ['#0A0B0D', '#111318', '#F3F5F8', '#C8FF00'],
+        fonts: 'Plus Jakarta Sans + JetBrains Mono',
+        material: '8px calm obsidian surfaces, borderless KPI strip, single acid-lime signal accent.',
+        thesis: 'Linear meets a Porsche night cockpit. Gives you dark-mode speed and cyberpunk energy with surgical restraint—zero neon border clutter, built for 36 hours of unbroken focus.'
+      },
+      {
+        num: '04',
+        name: 'Amber Phosphor',
+        polarity: 'Dark · Warm Monochrome Terminal',
+        palette: ['#0C0906', '#15100B', '#F2E4CE', '#FFB000'],
+        fonts: 'IBM Plex Mono + Space Grotesk',
+        material: '0px warm instrument frames, double-rule header, tmux bottom bar, zero blue light.',
+        thesis: 'Authentic Blade Runner / Alien Nostromo cassette-futurism. Monochrome amber telemetry paired with a live flight-recorder stream of Devin, Claude Code, and Codex MCP calls.'
+      },
+      {
+        num: '05',
+        name: 'Cold Cobalt Lab',
+        polarity: 'Light · Aerospace Mission Brief',
+        palette: ['#F2F5F9', '#FFFFFF', '#0F172A', '#1D4ED8'],
+        fonts: 'Plus Jakarta Sans + JetBrains Mono',
+        material: '12px elevated white sheets, whisper-quiet cool shadow, centered pill navigation.',
+        thesis: 'CERN meets a Series-A mission control sheet. Document-grade clarity engineered for team coordination, rubric audits, and showing your rigor live to mentors and judges.'
+      }
+    ];
+
+    const state = {
+      view: 0,
+      phaseIndex: 3,
+      specOpen: false,
+      expandedCheck: 'license',
+      secondsLeft: 18 * 3600 + 42 * 60 + 9,
+      tasks: [
+        { id: 't1', title: 'Seed deterministic ?demo=1 EEG stream fixture', owner: 'DV', done: false },
+        { id: 't2', title: 'Freeze /api/infer contract & response schema', owner: 'CC', done: true },
+        { id: 't3', title: 'Add MIT LICENSE to clear preflight blocker', owner: 'CX', done: false }
+      ]
+    };
+
+    const TAB_NAMES = ['Overview (All 5)', '01 Industrial', '02 Neo-Tokyo', '03 Stealth Carbon', '04 Amber Phosphor', '05 Cold Cobalt'];
+
+    function fmtClock(sec) {
+      const s = Math.max(0, sec);
+      const h = Math.floor(s / 3600);
+      const m = Math.floor((s % 3600) / 60);
+      const r = s % 60;
+      return [h, m, r].map((n) => String(n).padStart(2, '0')).join(':');
+    }
+
+    function setView(idx) {
+      state.view = idx;
+      state.specOpen = false;
+      render();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function setPhase(idx) {
+      state.phaseIndex = idx;
+      render();
+    }
+
+    function toggleTask(id) {
+      const t = state.tasks.find((x) => x.id === id);
+      if (t) t.done = !t.done;
+      render();
+    }
+
+    function toggleCheck(id) {
+      state.expandedCheck = state.expandedCheck === id ? '' : id;
+      render();
+    }
+
+    function toggleSpec() {
+      state.specOpen = !state.specOpen;
+      render();
+    }
+
+    function doneCount() {
+      return state.tasks.filter((t) => t.done).length;
+    }
+
+    function activePhase() {
+      return PHASES[state.phaseIndex];
+    }
+
+    function renderSpecWidget(idx) {
+      const s = SPECS[idx];
+      if (!state.specOpen) {
+        return `<button class="spec-toggle" onclick="toggleSpec()">${ICONS.sliders}<span>Design Spec · ${s.num}</span></button>`;
+      }
+      return `
+        <aside class="spec-drawer">
+          <div class="spec-head">
+            <h4>${s.num} — ${s.name}</h4>
+            <button class="spec-close" onclick="toggleSpec()">Close</button>
+          </div>
+          <div class="spec-swatches">
+            ${s.palette.map((hex) => `<span class="spec-swatch"><span class="spec-dot" style="background:${hex}"></span>${hex}</span>`).join('')}
+          </div>
+          <div class="spec-row"><strong>Typography</strong>${s.fonts}</div>
+          <div class="spec-row"><strong>Material & Shape</strong>${s.material}</div>
+          <div class="spec-row"><strong>Why this works</strong>${s.thesis}</div>
+        </aside>
+      `;
+    }
+
+    function renderOverview() {
+      const minis = [
+        `<div class="ov-preview mp-1" onclick="setView(1)">
+          <div class="mp-1-bar"><span class="mp-1-tab on">Command</span><span class="mp-1-tab">Recon</span><span class="mp-1-tab">Preflight</span></div>
+          <div class="mp-1-tape"><div class="mp-1-needle"></div></div>
+          <div class="mp-1-clock tabular" data-clock>${fmtClock(state.secondsLeft)}</div>
+        </div>`,
+        `<div class="ov-preview mp-2" onclick="setView(2)">
+          <div class="mp-2-mast"><div class="mp-2-clock tabular" data-clock>${fmtClock(state.secondsLeft)}</div><div class="mp-2-line"><span class="mp-2-dot"></span><span class="mp-2-dot"></span><span class="mp-2-dot on"></span><span class="mp-2-dot"></span></div></div>
+          <div class="mp-2-grid"><div class="mp-2-cell">Freeze /api/infer &amp; seed demo</div><div class="mp-2-cell">Rubric 84%<br><span style="color:#E52E2D;font-weight:700">1 BLOCKER</span></div></div>
+        </div>`,
+        `<div class="ov-preview mp-3" onclick="setView(3)">
+          <div class="mp-3-rail"><span class="mp-3-dot on"></span><span class="mp-3-dot"></span><span class="mp-3-dot"></span><span class="mp-3-dot"></span></div>
+          <div class="mp-3-main">
+            <div style="font-size:11px;color:#828B9B">HackaFarm · Team</div>
+            <div class="mp-3-strip"><span class="tabular" style="color:#C8FF00" data-clock>${fmtClock(state.secondsLeft)}</span><span>84%</span><span>1 blk</span></div>
+            <span class="mp-3-cta">Freeze contract</span>
+          </div>
+        </div>`,
+        `<div class="ov-preview mp-4" onclick="setView(4)">
+          <div class="mp-4-top"><span>NEUROPULSE // RECORDER</span><span>04/07</span></div>
+          <div class="mp-4-body">
+            <div class="mp-4-l"><div class="mp-4-clock tabular" data-clock>${fmtClock(state.secondsLeft)}</div><div style="font-size:10px;color:#FFB000;margin-top:8px">[████████░░░░] 62%</div></div>
+            <div class="mp-4-r"><span style="color:#FFB000">DEVIN</span> upsert_task<br><span style="color:#FFB000">CLAUDE</span> freeze_bp<br><span style="color:#FF5A36">CODEX</span> preflight</div>
+          </div>
+          <div class="mp-4-foot"><span>MODE: TEAM</span><span>PREFLIGHT: 1 BLOCKER</span></div>
+        </div>`,
+        `<div class="ov-preview mp-5" onclick="setView(5)">
+          <div class="mp-5-nav"><span class="mp-5-pill on">Command</span><span class="mp-5-pill">Rubric</span><span class="mp-5-pill">Preflight</span></div>
+          <div class="mp-5-sheet">
+            <div class="mp-5-ribbon"><span style="font-size:11px;font-weight:600">HackaFarm · ETHGlobal</span><span class="mp-5-clock tabular" data-clock>${fmtClock(state.secondsLeft)}</span></div>
+            <div style="padding:10px 14px;font-size:11px;color:#475569;display:flex;justify-content:space-between"><span>Rubric readiness</span><strong style="color:#1D4ED8">84%</strong></div>
+          </div>
+        </div>`
+      ];
+
+      return `
+        <section class="ov-wrap">
+          <div class="ov-inner">
+            <div class="ov-header">
+              <h1>Five distinct visual worlds for HackaFarm</h1>
+              <p>Each direction replaces the cluttered neon-box template with a cohesive design system—different polarity, typography, materiality, and layout topology. Click any specimen to inspect it full-screen and interact with phases, tasks, and preflight.</p>
+            </div>
+            <div class="ov-grid">
+              ${SPECS.map((s, i) => `
+                <article class="ov-card ${i < 2 ? 'wide' : ''}">
+                  ${minis[i]}
+                  <div class="ov-body">
+                    <div class="ov-meta">
+                      <span class="ov-num">IDENTITY ${s.num}</span>
+                      <span class="ov-polarity">${s.polarity}</span>
+                    </div>
+                    <h2>${s.name}</h2>
+                    <p class="ov-thesis">${s.thesis}</p>
+                    <div class="ov-swatches">${s.palette.map((hex) => `<span class="ov-swatch" style="background:${hex}" title="${hex}"></span>`).join('')}</div>
+                    <div class="ov-fonts">${s.fonts}</div>
+                    <div class="ov-cta">
+                      <button class="ov-btn" onclick="setView(${i + 1})"><span>Inspect ${s.name}</span>${ICONS.arrow}</button>
+                    </div>
+                  </div>
+                </article>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderIndustrial() {
+      const ph = activePhase();
+      const playPct = Math.min(96, Math.round(((state.phaseIndex + 0.55) / PHASES.length) * 100));
+      return `
+        <section class="id1">
+          <div class="id1-bezel">
+            <div class="id1-title">
+              <span class="id1-serial">HF-01</span>
+              <h1>HackaFarm</h1>
+              <span>ETHGlobal / AI Track · Team</span>
+            </div>
+            <div class="id1-switches">
+              ${['Command', 'Recon', 'Blueprint', 'Ops', 'Preflight', 'Pitch', 'Export'].map((n, i) => `<button class="id1-sw ${i === 0 ? 'on' : ''}">${n}</button>`).join('')}
+            </div>
+          </div>
+
+          <div class="id1-tape">
+            <div class="id1-tape-meta">
+              <span>24H MISSION TAPE · CLICK ANY PHASE TO SCRUB</span>
+              <span>PHASE 0${state.phaseIndex + 1}/07 · ${ph.label.toUpperCase()} (${ph.hours})</span>
+            </div>
+            <div class="id1-tape-track">
+              ${PHASES.map((p, i) => `
+                <button class="id1-seg ${i === state.phaseIndex ? 'active' : i < state.phaseIndex ? 'done' : ''}" onclick="setPhase(${i})">
+                  <span class="id1-seg-name">${p.label}</span>
+                  <span class="id1-seg-hr">${p.hours}</span>
+                </button>
+              `).join('')}
+              <div class="id1-playhead" style="left:${playPct}%"></div>
+              <div class="id1-freeze-pin"><span class="id1-freeze-tag">FREEZE</span></div>
+            </div>
+          </div>
+
+          <div class="id1-bench">
+            <div class="id1-left">
+              <div>
+                <div class="id1-mono" style="color:#5A606B;margin-bottom:8px">TIME REMAINING TO SUBMISSION</div>
+                <div class="id1-clock tabular" data-clock>${fmtClock(state.secondsLeft)}</div>
+              </div>
+
+              <div class="id1-directive-box">
+                <h2>${ph.milestone}</h2>
+                <div class="id1-actions">
+                  <button class="id1-btn primary" onclick="setPhase(${(state.phaseIndex + 1) % PHASES.length})">${ICONS.play}<span>Advance to next phase</span></button>
+                  <button class="id1-btn" onclick="toggleCheck('license')">${ICONS.shield}<span>Inspect 1 blocker</span></button>
+                </div>
+              </div>
+
+              <div class="id1-meters">
+                <div class="id1-meter">
+                  <div class="id1-meter-label">Rubric coverage</div>
+                  <div class="id1-meter-val tabular">84%</div>
+                </div>
+                <div class="id1-meter">
+                  <div class="id1-meter-label">Tasks complete</div>
+                  <div class="id1-meter-val tabular">${doneCount()}/${state.tasks.length}</div>
+                </div>
+                <div class="id1-meter">
+                  <div class="id1-meter-label">Sponsor bounties</div>
+                  <div class="id1-meter-val tabular">2 locked</div>
+                </div>
+              </div>
+
+              <div>
+                <div class="id1-sec-h"><h3>Active vertical slice</h3><span>Click to toggle</span></div>
+                <div class="id1-tasks">
+                  ${state.tasks.map((t) => `
+                    <div class="id1-task ${t.done ? 'done' : ''}">
+                      <div class="id1-task-l">
+                        <button class="id1-checkbtn ${t.done ? 'done' : ''}" onclick="toggleTask('${t.id}')">${t.done ? ICONS.check : ''}</button>
+                        <span class="id1-task-title">${t.title}</span>
+                      </div>
+                      <span class="id1-mono" style="color:#5A606B">${t.owner}</span>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+
+            <aside class="id1-right">
+              <div>
+                <div class="id1-sec-h"><h3>Rubric ledger</h3><span>Projected 8.4 / 10</span></div>
+                ${RUBRIC.map((r) => `
+                  <div class="id1-row">
+                    <div>
+                      <div style="font-weight:600">${r.name}</div>
+                      <div style="font-size:12px;color:#5A606B;margin-top:2px">${r.evidence}</div>
+                    </div>
+                    <span class="id1-mono" style="font-weight:700">${r.weight}%</span>
+                  </div>
+                `).join('')}
+              </div>
+
+              <div>
+                <div class="id1-sec-h"><h3>Preflight switches</h3><span>1 blocker</span></div>
+                ${PREFLIGHT.map((c) => `
+                  <div style="border-bottom:1px solid #DDE1E8;padding:11px 0;cursor:pointer" onclick="toggleCheck('${c.id}')">
+                    <div style="display:flex;justify-content:space-between;align-items:center">
+                      <span><span class="id1-led ${c.status}"></span><strong>${c.label}</strong></span>
+                      <span class="id1-mono" style="color:${c.status === 'pass' ? '#15803D' : '#DC2626'};font-weight:700">${c.status === 'pass' ? 'PASS' : 'BLOCKER'}</span>
+                    </div>
+                    ${state.expandedCheck === c.id ? `<div class="${c.status === 'fail' ? 'id1-remed' : ''}" style="${c.status === 'pass' ? 'font-size:12px;color:#5A606B;margin-top:6px' : ''}">${c.note}</div>` : ''}
+                  </div>
+                `).join('')}
+              </div>
+
+              <div>
+                <div class="id1-sec-h"><h3>Live agent uplink</h3><span>MCP connected</span></div>
+                ${AGENTS.map((a) => `
+                  <div class="id1-row">
+                    <div><span class="id1-led live"></span><strong>${a.agent}</strong> <span class="id1-mono" style="color:#5A606B">${a.tool}</span></div>
+                    <span class="id1-mono" style="color:#5A606B">${a.time}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </aside>
+          </div>
+        </section>
+        ${renderSpecWidget(0)}
+      `;
+    }
+
+    function renderNeoTokyo() {
+      const ph = activePhase();
+      const fillPct = Math.round((state.phaseIndex / (PHASES.length - 1)) * 100);
+      return `
+        <section class="id2">
+          <div class="id2-mast">
+            <div>
+              <div class="id2-route"><span class="id2-badge-red">EXPRESS 24H</span><span>NEUROPULSE · ETHGLOBAL AI TRACK</span></div>
+              <div class="id2-clock tabular" data-clock>${fmtClock(state.secondsLeft)}</div>
+            </div>
+            <div class="id2-transit">
+              <div class="id2-rail-line"><div class="id2-rail-fill" style="width:${fillPct}%"></div></div>
+              <div class="id2-stations">
+                ${PHASES.map((p, i) => `
+                  <button class="id2-station ${i === state.phaseIndex ? 'active' : i < state.phaseIndex ? 'done' : ''}" onclick="setPhase(${i})">
+                    <span class="id2-st-code">0${i + 1}</span>
+                    <span class="id2-node"></span>
+                    <span class="id2-st-label">${p.label}</span>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+
+          <div class="id2-subbar">
+            <span>STATION 0${state.phaseIndex + 1}: ${ph.label.toUpperCase()} (${ph.hours})</span>
+            <span>FEATURE FREEZE AT T-4H · LAN 192.168.1.42:7777</span>
+            <span>AGENTS ONLINE: DEVIN / CLAUDE CODE / CODEX</span>
+          </div>
+
+          <div class="id2-grid">
+            <div class="id2-col id2-c5">
+              <h2>Next tactical move</h2>
+              <div class="id2-headline">${ph.milestone}</div>
+              <div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap">
+                <button class="id2-btn red" onclick="setPhase(${(state.phaseIndex + 1) % PHASES.length})">Depart to next station</button>
+                <button class="id2-btn" onclick="toggleCheck('license')">Inspect preflight gate</button>
+              </div>
+              <div class="id2-checklist">
+                ${state.tasks.map((t) => `
+                  <div class="id2-item ${t.done ? 'done' : ''}">
+                    <span>${t.title}</span>
+                    <button onclick="toggleTask('${t.id}')">${t.done ? 'DONE' : 'OPEN'}</button>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="id2-col id2-c4">
+              <h2>Rubric weight matrix</h2>
+              ${RUBRIC.map((r, i) => `
+                <div class="id2-rubric-row">
+                  <div class="id2-rubric-top"><span>${r.name}</span><span>${r.weight}% · ${r.score}/10</span></div>
+                  <div class="id2-bar-bg"><div class="id2-bar-fill ${i === 0 ? 'red' : ''}" style="width:${Math.round(r.score * 10)}%"></div></div>
+                  <div style="font-size:12.5px;color:#575652;margin-top:6px">${r.evidence}</div>
+                </div>
+              `).join('')}
+              <div class="id2-bigstat tabular">84%</div>
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;margin-top:4px">EVIDENCE COVERAGE VERIFIED</div>
+            </div>
+
+            <div class="id2-col id2-c3">
+              <h2>Preflight gate</h2>
+              ${PREFLIGHT.map((c) => `
+                <div class="id2-gate-row" style="cursor:pointer" onclick="toggleCheck('${c.id}')">
+                  <span>${c.id}</span>
+                  <span class="${c.status === 'pass' ? 'id2-tag-pass' : 'id2-tag-block'}">${c.status === 'pass' ? 'PASS' : 'BLOCKER'}</span>
+                </div>
+                ${state.expandedCheck === c.id ? `<p style="font-size:12px;color:#575652;padding:8px 0 12px;border-bottom:1px solid rgba(10,11,13,.15)">${c.note}</p>` : ''}
+              `).join('')}
+
+              <h2 style="margin-top:28px">Agent dispatch</h2>
+              ${AGENTS.map((a) => `
+                <div style="padding:10px 0;border-bottom:1px solid rgba(10,11,13,.18);font-size:12px">
+                  <div style="font-family:'IBM Plex Mono',monospace;font-weight:600">${a.agent} · ${a.time}</div>
+                  <div style="color:#575652;margin-top:3px">${a.tool}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+        ${renderSpecWidget(1)}
+      `;
+    }
+
+    function renderStealthCarbon() {
+      const ph = activePhase();
+      return `
+        <section class="id3">
+          <aside class="id3-rail">
+            <button class="id3-rail-btn on" title="Command">${ICONS.clock}</button>
+            <button class="id3-rail-btn" title="Recon">${ICONS.layers}</button>
+            <button class="id3-rail-btn" title="Ops Board">${ICONS.board}</button>
+            <button class="id3-rail-btn" title="Preflight">${ICONS.shield}</button>
+            <button class="id3-rail-btn" title="MCP">${ICONS.terminal}</button>
+            <button class="id3-rail-btn" title="Agents">${ICONS.cpu}</button>
+          </aside>
+
+          <div class="id3-body">
+            <div class="id3-topbar">
+              <div class="id3-crumb">HackaFarm <span>/ ETHGlobal AI Track</span></div>
+              <div class="id3-cmdk"><span>${ICONS.search} Jump to phase, task or check...</span><span class="id3-kbd">Cmd K</span></div>
+              <div class="id3-live"><span class="id3-dot"></span><span>3 agents synced</span></div>
+            </div>
+
+            <div class="id3-strip">
+              <div class="id3-kpi">
+                <div class="id3-kpi-label">Time to deadline</div>
+                <div class="id3-kpi-val lime tabular" data-clock>${fmtClock(state.secondsLeft)}</div>
+                <div class="id3-kpi-sub">Feature freeze in 14h 42m</div>
+              </div>
+              <div class="id3-kpi">
+                <div class="id3-kpi-label">Rubric readiness</div>
+                <div class="id3-kpi-val tabular">84%</div>
+                <div class="id3-kpi-sub">Projected 8.4 / 10 weighted</div>
+              </div>
+              <div class="id3-kpi">
+                <div class="id3-kpi-label">Vertical slice</div>
+                <div class="id3-kpi-val tabular">${doneCount()}/${state.tasks.length}</div>
+                <div class="id3-kpi-sub">2 sponsor bounties targeted</div>
+              </div>
+              <div class="id3-kpi">
+                <div class="id3-kpi-label">Preflight gate</div>
+                <div class="id3-kpi-val tabular" style="color:#FB7185">1 blocker</div>
+                <div class="id3-kpi-sub">Missing root LICENSE file</div>
+              </div>
+            </div>
+
+            <div class="id3-phases">
+              ${PHASES.map((p, i) => `
+                <button class="id3-phase ${i === state.phaseIndex ? 'active' : ''}" onclick="setPhase(${i})">
+                  <span>${p.label}</span>
+                  <span style="font-family:'JetBrains Mono',monospace;font-size:10.5px;opacity:.7">${p.hours}</span>
+                </button>
+              `).join('')}
+            </div>
+
+            <div class="id3-main">
+              <div class="id3-work">
+                <div class="id3-focus">
+                  <div>
+                    <div style="font-size:12px;color:#828B9B;font-weight:600">Current directive · ${ph.label}</div>
+                    <h2>${ph.milestone}</h2>
+                    <p>All changes written by Devin, Claude Code, or Codex sync instantly to this deck.</p>
+                  </div>
+                  <button class="id3-primary" onclick="setPhase(${(state.phaseIndex + 1) % PHASES.length})">Advance phase</button>
+                </div>
+
+                <div>
+                  <div class="id3-h3">Active tasks</div>
+                  ${state.tasks.map((t) => `
+                    <div class="id3-task" style="cursor:pointer" onclick="toggleTask('${t.id}')">
+                      <div class="id3-task-l">
+                        <span class="id3-avatar">${t.owner}</span>
+                        <span style="${t.done ? 'text-decoration:line-through;color:#6B7280' : ''}">${t.title}</span>
+                      </div>
+                      <span class="id3-pill ${t.done ? 'done' : ''}">${t.done ? 'Done' : 'In progress'}</span>
+                    </div>
+                  `).join('')}
+                </div>
+
+                <div>
+                  <div class="id3-h3">Rubric alignment</div>
+                  ${RUBRIC.map((r) => `
+                    <div class="id3-task">
+                      <div>
+                        <div style="font-weight:600">${r.name}</div>
+                        <div style="font-size:12px;color:#7C8594;margin-top:2px">${r.evidence}</div>
+                      </div>
+                      <span style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#C7CDD8">${r.weight}% · ${r.score}</span>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+
+              <aside class="id3-inspector">
+                <div>
+                  <div class="id3-h3">Preflight inspector</div>
+                  ${PREFLIGHT.map((c) => `
+                    <div style="cursor:pointer" onclick="toggleCheck('${c.id}')">
+                      <div class="id3-check">
+                        <span>${c.label}</span>
+                        <span class="${c.status === 'pass' ? 'id3-badge-pass' : 'id3-badge-fail'}">${c.status === 'pass' ? 'PASS' : 'BLOCKER'}</span>
+                      </div>
+                      ${state.expandedCheck === c.id ? `<div style="font-size:12px;color:#828B9B;padding:8px 0 12px">${c.note}</div>` : ''}
+                    </div>
+                  `).join('')}
+                </div>
+
+                <div>
+                  <div class="id3-h3">Live MCP stream</div>
+                  ${AGENTS.map((a) => `
+                    <div class="id3-feed-item">
+                      <div style="display:flex;justify-content:space-between;color:#9BA3B0;font-size:11.5px;margin-bottom:3px">
+                        <strong style="color:#F3F5F8">${a.agent}</strong>
+                        <span class="tabular">${a.time}</span>
+                      </div>
+                      <code>${a.tool}</code>
+                      <div style="color:#7C8594;margin-top:2px">${a.detail}</div>
+                    </div>
+                  `).join('')}
+                </div>
+              </aside>
+            </div>
+          </div>
+        </section>
+        ${renderSpecWidget(2)}
+      `;
+    }
+
+    function renderAmberPhosphor() {
+      const ph = activePhase();
+      const filled = Math.round(((state.phaseIndex + 1) / PHASES.length) * 20);
+      const bar = '█'.repeat(filled) + '░'.repeat(20 - filled);
+      const pct = Math.round(((state.phaseIndex + 1) / PHASES.length) * 100);
+      return `
+        <section class="id4">
+          <div class="id4-top">
+            <strong>NEUROPULSE // FLIGHT RECORDER DECK</strong>
+            <span class="id4-muted">ETHGLOBAL AI TRACK · LOCAL-FIRST .HACKAFARM/</span>
+          </div>
+
+          <div class="id4-split">
+            <div class="id4-left">
+              <div class="id4-clock-band">
+                <div>
+                  <div class="id4-muted" style="font-size:11.5px;margin-bottom:6px">T-MINUS SUBMISSION DEADLINE</div>
+                  <div class="id4-clock tabular" data-clock>${fmtClock(state.secondsLeft)}</div>
+                  <div class="id4-blocks">[${bar}] ${pct}% · ${ph.label.toUpperCase()}</div>
+                </div>
+                <div style="text-align:right;font-size:12px">
+                  <div class="id4-amber">RUBRIC COVERAGE: 84%</div>
+                  <div class="id4-muted" style="margin-top:4px">FREEZE MARKER: T-04:00:00</div>
+                  <div class="id4-err" style="margin-top:4px">PREFLIGHT: 1 BLOCKER</div>
+                </div>
+              </div>
+
+              <div class="id4-phases">
+                ${PHASES.map((p, i) => `<button class="id4-ph ${i === state.phaseIndex ? 'active' : ''}" onclick="setPhase(${i})">0${i + 1}:${p.label.toUpperCase()}</button>`).join('')}
+              </div>
+
+              <div>
+                <div class="id4-h2">Active Milestone Directive</div>
+                <div class="id4-directive">${ph.milestone}</div>
+              </div>
+
+              <div>
+                <div class="id4-h2">Rubric &amp; Preflight Telemetry</div>
+                <table class="id4-table">
+                  <thead><tr><th>CRITERION / CHECK</th><th>WEIGHT</th><th>STATUS</th></tr></thead>
+                  <tbody>
+                    ${RUBRIC.map((r) => `<tr><td>${r.name}</td><td>${r.weight}%</td><td class="id4-amber">${r.score}/10</td></tr>`).join('')}
+                    ${PREFLIGHT.map((c) => `
+                      <tr style="cursor:pointer" onclick="toggleCheck('${c.id}')">
+                        <td>preflight:${c.id} — ${c.label}</td>
+                        <td class="id4-muted">gate</td>
+                        <td class="${c.status === 'pass' ? 'id4-amber' : 'id4-err'}">${c.status === 'pass' ? '[PASS]' : '[BLOCKER]'}</td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <aside class="id4-right">
+              <div>
+                <div class="id4-h2">Live Agent Flight Recorder</div>
+                ${AGENTS.concat(AGENTS).map((a, idx) => `
+                  <div class="id4-log-row">
+                    <div class="id4-log-head">
+                      <span class="id4-amber">${a.agent.toUpperCase()}</span>
+                      <span class="id4-muted tabular">${a.time}</span>
+                    </div>
+                    <div>&gt; ${a.tool}</div>
+                    <div class="id4-muted">${a.detail} ${idx % 3 === 2 ? '<span class="id4-err">[EXIT 2]</span>' : '[OK]'}</div>
+                  </div>
+                `).join('')}
+              </div>
+
+              <div>
+                <div class="id4-h2">Slice Checklist (${doneCount()}/${state.tasks.length})</div>
+                ${state.tasks.map((t) => `
+                  <div style="padding:8px 0;border-bottom:1px solid #2E2318;font-size:12px;cursor:pointer" onclick="toggleTask('${t.id}')">
+                    <span class="id4-amber">[${t.done ? 'X' : ' '}]</span> ${t.title}
+                  </div>
+                `).join('')}
+              </div>
+            </aside>
+          </div>
+
+          <footer class="id4-tmux">
+            <span class="id4-tmux-pill">TEAM</span>
+            <span>LAN: 192.168.1.42:7777</span>
+            <span>PHASE: 0${state.phaseIndex + 1}/07</span>
+            <span class="id4-err">PREFLIGHT: 1 BLOCKER</span>
+            <span style="margin-left:auto">MCP: 3 UPLINKS</span>
+          </footer>
+        </section>
+        ${renderSpecWidget(3)}
+      `;
+    }
+
+    function renderColdCobalt() {
+      const ph = activePhase();
+      return `
+        <section class="id5">
+          <header class="id5-header">
+            <div class="id5-brand"><span class="id5-brand-dot"></span><span>HackaFarm · HackaFarm</span></div>
+            <nav class="id5-nav">
+              ${['Command', 'Recon', 'Blueprint', 'Ops', 'Preflight', 'Pitch', 'Export'].map((n, i) => `<button class="id5-nav-btn ${i === 0 ? 'on' : ''}">${n}</button>`).join('')}
+            </nav>
+            <span class="id5-team-pill">Team · LAN 192.168.1.42</span>
+          </header>
+
+          <div class="id5-wrap">
+            <div class="id5-sheet">
+              <div class="id5-ribbon">
+                <div>
+                  <div style="font-size:12px;opacity:.85;font-weight:600">ETHGlobal / AI Track · Submission Countdown</div>
+                  <div class="id5-clock tabular" data-clock>${fmtClock(state.secondsLeft)}</div>
+                </div>
+                <div class="id5-directive">
+                  <div style="font-size:12px;opacity:.82;font-weight:600">Active Milestone · Phase 0${state.phaseIndex + 1} (${ph.label})</div>
+                  <h2>${ph.milestone}</h2>
+                </div>
+              </div>
+
+              <div class="id5-schedule">
+                ${PHASES.map((p, i) => `
+                  <button class="id5-step ${i === state.phaseIndex ? 'active' : ''}" onclick="setPhase(${i})">
+                    <div class="id5-step-num">0${i + 1} · ${p.hours}</div>
+                    <div class="id5-step-name">${p.label}</div>
+                  </button>
+                `).join('')}
+              </div>
+
+              <div class="id5-cols">
+                <section class="id5-pane">
+                  <h3><span>Rubric &amp; Bounty Matrix</span><span style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#1D4ED8">84% covered</span></h3>
+                  ${RUBRIC.map((r) => `
+                    <div class="id5-meter-wrap">
+                      <div class="id5-meter-top"><span>${r.name} (${r.weight}%)</span><span style="font-family:'JetBrains Mono',monospace;color:#1D4ED8">${r.score}/10</span></div>
+                      <div class="id5-meter"><i style="width:${Math.round(r.score * 10)}%"></i></div>
+                      <div style="font-size:12px;color:#5A6A82;margin-top:4px">${r.evidence}</div>
+                    </div>
+                  `).join('')}
+                  <div style="margin-top:20px;padding-top:16px;border-top:1px solid #E8EEF5">
+                    <div style="font-size:12.5px;font-weight:700">Sponsor bounty verification</div>
+                    <div class="id5-chips">
+                      <span class="id5-chip">CODE VERIFIED</span>
+                      <span class="id5-chip">README MENTIONED</span>
+                      <span class="id5-chip off">VIDEO PENDING</span>
+                    </div>
+                  </div>
+                </section>
+
+                <section class="id5-pane">
+                  <h3><span>Preflight Readiness</span><span class="id5-pill-fail">1 blocker</span></h3>
+                  <table class="id5-table">
+                    <thead><tr><th>Check</th><th>Status</th></tr></thead>
+                    <tbody>
+                      ${PREFLIGHT.map((c) => `
+                        <tr style="cursor:pointer" onclick="toggleCheck('${c.id}')">
+                          <td><strong>${c.label}</strong><div style="font-size:12px;color:#64748B;margin-top:2px">${c.note}</div></td>
+                          <td><span class="${c.status === 'pass' ? 'id5-pill-pass' : 'id5-pill-fail'}">${c.status === 'pass' ? 'PASS' : 'BLOCKER'}</span></td>
+                        </tr>
+                      `).join('')}
+                    </tbody>
+                  </table>
+
+                  <h3 style="margin-top:26px"><span>Team &amp; Agent Ownership</span><span style="font-size:12px;color:#64748B">Live MCP</span></h3>
+                  <table class="id5-table">
+                    <tbody>
+                      <tr><td><strong>Devin</strong></td><td style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#475569">internal/server/**</td></tr>
+                      <tr><td><strong>Claude Code</strong></td><td style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#475569">web/src/**</td></tr>
+                      <tr><td><strong>Codex</strong></td><td style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#475569">exports/ + preflight</td></tr>
+                    </tbody>
+                  </table>
+                </section>
+              </div>
+            </div>
+          </div>
+        </section>
+        ${renderSpecWidget(4)}
+      `;
+    }
+
+    const RENDERERS = [renderOverview, renderIndustrial, renderNeoTokyo, renderStealthCarbon, renderAmberPhosphor, renderColdCobalt];
+
+    function render() {
+      document.getElementById('switcher-tabs').innerHTML = TAB_NAMES.map((name, i) => `
+        <button class="switcher-tab ${i === state.view ? 'active' : ''}" onclick="setView(${i})">${name}</button>
+      `).join('');
+      document.getElementById('app').innerHTML = RENDERERS[state.view]();
+    }
+
+    setInterval(() => {
+      state.secondsLeft = Math.max(0, state.secondsLeft - 1);
+      const text = fmtClock(state.secondsLeft);
+      document.querySelectorAll('[data-clock]').forEach((el) => { el.textContent = text; });
+    }, 1000);
+
+    window.addEventListener('keydown', (e) => {
+      if (e.target && ['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
+      if (/^[0-5]$/.test(e.key)) setView(Number(e.key));
+    });
+
+    render();
+  </script>
+</body>
+</html>
